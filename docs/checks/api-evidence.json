@@ -1,0 +1,336 @@
+{
+  "generated_at": "2026-11-29T13:34:16.011228+00:00",
+  "frozen_now": "2026-03-10T09:00:00+00:00",
+  "org_id": "org-demo",
+  "cases": [
+    {
+      "name": "health",
+      "method": "GET",
+      "path": "/healthz",
+      "status_code": 200,
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "name": "confirm_owner",
+      "method": "POST",
+      "path": "/api/kb/documents/{id}/review",
+      "status_code": 200,
+      "body": {
+        "document_id": "bbbbbbbb-0000-4000-8000-000000000001",
+        "action": "confirm",
+        "status": "published",
+        "previous_next_review_at": "2026-03-09T09:00:00",
+        "next_review_at": "2026-06-08T09:00:00Z",
+        "review_cycle_days": 90,
+        "audit_id": "audit-1"
+      }
+    },
+    {
+      "name": "confirm_non_owner",
+      "method": "POST",
+      "path": "/api/kb/documents/{id}/review",
+      "status_code": 403,
+      "body": {
+        "detail": "only the document owner or a knowledge-base admin may review this document"
+      }
+    },
+    {
+      "name": "offline_without_reason",
+      "method": "POST",
+      "path": "/api/kb/documents/{id}/review",
+      "status_code": 422,
+      "body": {
+        "detail": "reason is required when a document is taken offline"
+      }
+    },
+    {
+      "name": "offline_with_reason",
+      "method": "POST",
+      "path": "/api/kb/documents/{id}/review",
+      "status_code": 200,
+      "body": {
+        "document_id": "bbbbbbbb-0000-4000-8000-000000000002",
+        "action": "offline",
+        "status": "offline",
+        "previous_next_review_at": "2026-03-04T09:00:00",
+        "next_review_at": null,
+        "review_cycle_days": null,
+        "audit_id": "audit-2"
+      }
+    },
+    {
+      "name": "update_by_admin",
+      "method": "POST",
+      "path": "/api/kb/documents/{id}/review",
+      "status_code": 200,
+      "body": {
+        "document_id": "bbbbbbbb-0000-4000-8000-000000000004",
+        "action": "update",
+        "status": "update_required",
+        "previous_next_review_at": "2026-03-02T09:00:00",
+        "next_review_at": null,
+        "review_cycle_days": null,
+        "audit_id": "audit-3"
+      }
+    },
+    {
+      "name": "overdue_admin",
+      "method": "GET",
+      "path": "/api/kb/reviews/overdue",
+      "status_code": 200,
+      "body": {
+        "total": 1,
+        "items": [
+          {
+            "document_id": "bbbbbbbb-0000-4000-8000-000000000003",
+            "title": "Expense policy",
+            "owner_id": "user-owner",
+            "category_code": "policy",
+            "category_name": "Policies",
+            "next_review_at": "2026-03-01T09:00:00Z",
+            "days_overdue": 9,
+            "status": "published"
+          }
+        ]
+      }
+    },
+    {
+      "name": "overdue_filter_owner",
+      "method": "GET",
+      "path": "/api/kb/reviews/overdue?owner_id=...",
+      "status_code": 200,
+      "body": {
+        "total": 1,
+        "items": [
+          {
+            "document_id": "bbbbbbbb-0000-4000-8000-000000000003",
+            "title": "Expense policy",
+            "owner_id": "user-owner",
+            "category_code": "policy",
+            "category_name": "Policies",
+            "next_review_at": "2026-03-01T09:00:00Z",
+            "days_overdue": 9,
+            "status": "published"
+          }
+        ]
+      }
+    },
+    {
+      "name": "overdue_filter_category",
+      "method": "GET",
+      "path": "/api/kb/reviews/overdue?category=...",
+      "status_code": 200,
+      "body": {
+        "total": 1,
+        "items": [
+          {
+            "document_id": "bbbbbbbb-0000-4000-8000-000000000003",
+            "title": "Expense policy",
+            "owner_id": "user-owner",
+            "category_code": "policy",
+            "category_name": "Policies",
+            "next_review_at": "2026-03-01T09:00:00Z",
+            "days_overdue": 9,
+            "status": "published"
+          }
+        ]
+      }
+    },
+    {
+      "name": "overdue_member",
+      "method": "GET",
+      "path": "/api/kb/reviews/overdue",
+      "status_code": 403,
+      "body": {
+        "detail": "only a knowledge-base admin can view the overdue review list"
+      }
+    },
+    {
+      "name": "overdue_without_identity",
+      "method": "GET",
+      "path": "/api/kb/reviews/overdue",
+      "status_code": 401,
+      "body": {
+        "detail": "X-User-Id and X-Org-Id headers are required (stub auth adapter)"
+      }
+    },
+    {
+      "name": "invalid_action",
+      "method": "POST",
+      "path": "/api/kb/documents/{id}/review",
+      "status_code": 422,
+      "body": {
+        "detail": [
+          {
+            "type": "literal_error",
+            "loc": [
+              "body",
+              "action"
+            ],
+            "msg": "Input should be 'confirm', 'update' or 'offline'",
+            "input": "archive",
+            "ctx": {
+              "expected": "'confirm', 'update' or 'offline'"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown_document",
+      "method": "POST",
+      "path": "/api/kb/documents/{id}/review",
+      "status_code": 404,
+      "body": {
+        "detail": "document not found"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "confirm_status",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "name": "confirm_new_status",
+      "expected": "published",
+      "actual": "published",
+      "passed": true
+    },
+    {
+      "name": "confirm_cycle_days",
+      "expected": 90,
+      "actual": 90,
+      "passed": true
+    },
+    {
+      "name": "confirm_audit_events_after_confirm",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "non_owner_status",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "name": "offline_without_reason_status",
+      "expected": 422,
+      "actual": 422,
+      "passed": true
+    },
+    {
+      "name": "offline_without_reason_audit_events",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "offline_with_reason_status",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "name": "offline_new_status",
+      "expected": "offline",
+      "actual": "offline",
+      "passed": true
+    },
+    {
+      "name": "offline_audit_events_after_offline",
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "name": "update_by_admin_status",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "name": "update_new_status",
+      "expected": "update_required",
+      "actual": "update_required",
+      "passed": true
+    },
+    {
+      "name": "total_audit_events",
+      "expected": 3,
+      "actual": 3,
+      "passed": true
+    },
+    {
+      "name": "overdue_status",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "name": "overdue_total",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "overdue_first_document",
+      "expected": "bbbbbbbb-0000-4000-8000-000000000003",
+      "actual": "bbbbbbbb-0000-4000-8000-000000000003",
+      "passed": true
+    },
+    {
+      "name": "overdue_days",
+      "expected": 9,
+      "actual": 9,
+      "passed": true
+    },
+    {
+      "name": "overdue_filter_owner_total",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "overdue_filter_category_total",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "overdue_member_status",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "name": "overdue_without_identity_status",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "name": "invalid_action_status",
+      "expected": 422,
+      "actual": 422,
+      "passed": true
+    },
+    {
+      "name": "unknown_document_status",
+      "expected": 404,
+      "actual": 404,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0
+  }
+}

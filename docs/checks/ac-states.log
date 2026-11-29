@@ -1,0 +1,26 @@
+# Machine-readable acceptance-criteria states
+# Format: AC | item | expected | actual | evidence
+AC1 | milestone_14_days_created | 1 | 1 | docs/checks/reminder-scan-evidence.json (step 2)
+AC1 | milestone_3_days_created | 1 | 1 | docs/checks/reminder-scan-evidence.json (step 5)
+AC1 | same_day_rerun_new_reminders | 0 | 0 | docs/checks/reminder-scan-evidence.json (steps 3, 6)
+AC1 | day_before_14_day_milestone | 0 | 0 | docs/checks/reminder-scan-evidence.json (step 1)
+AC1 | day_after_14_day_milestone | 0 | 0 | docs/checks/reminder-scan-evidence.json (step 4)
+AC1 | due_date_itself | 0 | 0 | docs/checks/reminder-scan-evidence.json (step 7)
+AC1 | total_notifications | 2 | 2 | docs/checks/reminder-scan-evidence.json (final checks)
+AC1 | notification_recipient | user-owner | user-owner | docs/checks/reminder-scan-evidence.json (final checks)
+AC2 | cycle_policy_365 | 2027-03-10T09:00:00+00:00 | 2027-03-10T09:00:00+00:00 | docs/checks/confirm-cycle-evidence.json
+AC2 | cycle_process_180 | 2026-09-06T09:00:00+00:00 | 2026-09-06T09:00:00+00:00 | docs/checks/confirm-cycle-evidence.json
+AC2 | cycle_sop_90 | 2026-06-08T09:00:00+00:00 | 2026-06-08T09:00:00+00:00 | docs/checks/confirm-cycle-evidence.json
+AC2 | cycle_faq_30 | 2026-04-09T09:00:00+00:00 | 2026-04-09T09:00:00+00:00 | docs/checks/confirm-cycle-evidence.json
+AC2 | distinct_next_review_dates | 4 | 4 | docs/checks/confirm-cycle-evidence.json
+AC3 | offline_without_reason_status | 422 | 422 | docs/checks/api-evidence.json (case offline_without_reason)
+AC3 | offline_blank_reason_status | 422 | 422 | docs/checks/pytest.log (test_offline_without_reason_returns_422)
+AC3 | non_owner_member_status | 403 | 403 | docs/checks/api-evidence.json (case confirm_non_owner)
+AC3 | missing_identity_status | 401 | 401 | docs/checks/api-evidence.json (case overdue_without_identity)
+AC3 | offline_with_reason_status | 200 | 200 | docs/checks/api-evidence.json (case offline_with_reason)
+AC3 | admin_review_of_other_owner_status | 200 | 200 | docs/checks/api-evidence.json (case update_by_admin)
+AC3 | forbidden_review_keeps_document_state | published | published | docs/checks/pytest.log (test_non_owner_member_is_forbidden)
+AC4 | audit_events_after_three_reviews | 3 | 3 | docs/checks/api-evidence.json (checks total_audit_events)
+AC4 | audit_events_per_review | 1 | 1 | docs/checks/pytest.log (test_every_review_writes_exactly_one_audit_event)
+AC4 | sql_adapter_rows_per_review | 1 | 1 | docs/checks/pytest.log (test_sql_audit_adapter_persists_one_row_per_review)
+AC4 | audit_before_after_fields | present | present | docs/checks/pytest.log (test_every_review_writes_exactly_one_audit_event)

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+clean/
+*.db
+*.sqlite3
+.evidence/
+REQUIREMENT.md
+HANDOFF.md
+session-id.txt
+BLOCKER.md

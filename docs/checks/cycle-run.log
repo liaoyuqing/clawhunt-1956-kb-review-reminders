@@ -1,0 +1,6 @@
+category=policy cycle_days=365 next_review_at=2027-03-10T09:00:00+00:00 passed=True
+category=process cycle_days=180 next_review_at=2026-09-06T09:00:00+00:00 passed=True
+category=sop cycle_days=90 next_review_at=2026-06-08T09:00:00+00:00 passed=True
+category=faq cycle_days=30 next_review_at=2026-04-09T09:00:00+00:00 passed=True
+summary passed=5/5
+evidence=E:\AI½Óµ¥\Clawhunt\delivery\work\1956\docs\checks\confirm-cycle-evidence.json

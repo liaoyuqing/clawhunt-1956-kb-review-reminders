@@ -1,0 +1,25 @@
+PASS confirm_status expected=200 actual=200
+PASS confirm_new_status expected='published' actual='published'
+PASS confirm_cycle_days expected=90 actual=90
+PASS confirm_audit_events_after_confirm expected=1 actual=1
+PASS non_owner_status expected=403 actual=403
+PASS offline_without_reason_status expected=422 actual=422
+PASS offline_without_reason_audit_events expected=1 actual=1
+PASS offline_with_reason_status expected=200 actual=200
+PASS offline_new_status expected='offline' actual='offline'
+PASS offline_audit_events_after_offline expected=2 actual=2
+PASS update_by_admin_status expected=200 actual=200
+PASS update_new_status expected='update_required' actual='update_required'
+PASS total_audit_events expected=3 actual=3
+PASS overdue_status expected=200 actual=200
+PASS overdue_total expected=1 actual=1
+PASS overdue_first_document expected='bbbbbbbb-0000-4000-8000-000000000003' actual='bbbbbbbb-0000-4000-8000-000000000003'
+PASS overdue_days expected=9 actual=9
+PASS overdue_filter_owner_total expected=1 actual=1
+PASS overdue_filter_category_total expected=1 actual=1
+PASS overdue_member_status expected=403 actual=403
+PASS overdue_without_identity_status expected=401 actual=401
+PASS invalid_action_status expected=422 actual=422
+PASS unknown_document_status expected=404 actual=404
+summary passed=23/23
+evidence=E:\AI½Óµ¥\Clawhunt\delivery\work\1956\docs\checks\api-evidence.json

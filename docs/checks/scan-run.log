@@ -1,0 +1,19 @@
+step 1 scan_at=2026-03-09T09:00:00Z created=0 cumulative=0
+step 2 scan_at=2026-03-10T09:00:00Z created=1 cumulative=1
+step 3 scan_at=2026-03-10T18:30:00Z created=0 cumulative=1
+step 4 scan_at=2026-03-11T09:00:00Z created=0 cumulative=1
+step 5 scan_at=2026-03-21T09:00:00Z created=1 cumulative=2
+step 6 scan_at=2026-03-21T23:59:59Z created=0 cumulative=2
+step 7 scan_at=2026-03-24T09:00:00Z created=0 cumulative=2
+PASS step_1_created expected=0 actual=0
+PASS step_2_created expected=1 actual=1
+PASS step_3_created expected=0 actual=0
+PASS step_4_created expected=0 actual=0
+PASS step_5_created expected=1 actual=1
+PASS step_6_created expected=0 actual=0
+PASS step_7_created expected=0 actual=0
+PASS final_notification_count expected=2 actual=2
+PASS final_milestones expected=[14, 3] actual=[14, 3]
+PASS all_reminders_to_the_owner expected=['user-owner'] actual=['user-owner']
+summary passed=10/10
+evidence=E:\AI½Óµ¥\Clawhunt\delivery\work\1956\docs\checks\reminder-scan-evidence.json

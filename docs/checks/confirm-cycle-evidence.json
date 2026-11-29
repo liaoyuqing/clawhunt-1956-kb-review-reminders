@@ -1,0 +1,83 @@
+{
+  "generated_at": "2026-11-29T13:34:13.446949+00:00",
+  "frozen_now": "2026-03-10T09:00:00+00:00",
+  "rows": [
+    {
+      "category_code": "policy",
+      "review_cycle_days": 365,
+      "previous_next_review_at": "2026-03-07T09:00:00+00:00",
+      "reviewed_at": "2026-03-10T09:00:00+00:00",
+      "expected_next_review_at": "2027-03-10T09:00:00+00:00",
+      "actual_next_review_at": "2027-03-10T09:00:00+00:00",
+      "actual_cycle_days": 365,
+      "passed": true
+    },
+    {
+      "category_code": "process",
+      "review_cycle_days": 180,
+      "previous_next_review_at": "2026-03-07T09:00:00+00:00",
+      "reviewed_at": "2026-03-10T09:00:00+00:00",
+      "expected_next_review_at": "2026-09-06T09:00:00+00:00",
+      "actual_next_review_at": "2026-09-06T09:00:00+00:00",
+      "actual_cycle_days": 180,
+      "passed": true
+    },
+    {
+      "category_code": "sop",
+      "review_cycle_days": 90,
+      "previous_next_review_at": "2026-03-07T09:00:00+00:00",
+      "reviewed_at": "2026-03-10T09:00:00+00:00",
+      "expected_next_review_at": "2026-06-08T09:00:00+00:00",
+      "actual_next_review_at": "2026-06-08T09:00:00+00:00",
+      "actual_cycle_days": 90,
+      "passed": true
+    },
+    {
+      "category_code": "faq",
+      "review_cycle_days": 30,
+      "previous_next_review_at": "2026-03-07T09:00:00+00:00",
+      "reviewed_at": "2026-03-10T09:00:00+00:00",
+      "expected_next_review_at": "2026-04-09T09:00:00+00:00",
+      "actual_next_review_at": "2026-04-09T09:00:00+00:00",
+      "actual_cycle_days": 30,
+      "passed": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "cycle_policy",
+      "expected": "2027-03-10T09:00:00+00:00",
+      "actual": "2027-03-10T09:00:00+00:00",
+      "passed": true
+    },
+    {
+      "name": "cycle_process",
+      "expected": "2026-09-06T09:00:00+00:00",
+      "actual": "2026-09-06T09:00:00+00:00",
+      "passed": true
+    },
+    {
+      "name": "cycle_sop",
+      "expected": "2026-06-08T09:00:00+00:00",
+      "actual": "2026-06-08T09:00:00+00:00",
+      "passed": true
+    },
+    {
+      "name": "cycle_faq",
+      "expected": "2026-04-09T09:00:00+00:00",
+      "actual": "2026-04-09T09:00:00+00:00",
+      "passed": true
+    },
+    {
+      "name": "four_distinct_next_review_dates",
+      "expected": 4,
+      "actual": 4,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0
+  }
+}
