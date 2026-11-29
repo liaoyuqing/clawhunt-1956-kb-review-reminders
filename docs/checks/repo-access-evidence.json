@@ -1,0 +1,78 @@
+{
+  "check": "anonymous_public_repo_access",
+  "pid": 1956,
+  "ticket": "S3-KB-024",
+  "repo_url": "https://github.com/liaoyuqing/clawhunt-1956-kb-review-reminders",
+  "clone_url": "https://github.com/liaoyuqing/clawhunt-1956-kb-review-reminders.git",
+  "branch": "main",
+  "commit": "46b39b7077fb755f0b08a9d811753ff97503c6b1",
+  "captured_at": "2026-11-29T21:46:50Z",
+  "checks": [
+    {
+      "name": "anonymous_git_ls_remote",
+      "expected": "200-ish ref listing with commit sha",
+      "actual": "refs returned: HEAD and refs/heads/main both point at the pushed commit",
+      "passed": true,
+      "evidence": "no token used in git invocation"
+    },
+    {
+      "name": "anonymous_git_clone",
+      "expected": "clean clone with no credentials",
+      "actual": "49 tracked files, HEAD=46b39b7077fb755f0b08a9d811753ff97503c6b1",
+      "passed": true,
+      "evidence": "git clone --depth 1 of the public URL"
+    },
+    {
+      "name": "anonymous_raw_readme",
+      "expected": "HTTP 200",
+      "actual": "200, 9595 bytes",
+      "passed": true,
+      "evidence": "raw.githubusercontent.com main/README.md"
+    },
+    {
+      "name": "anonymous_raw_reminder_scan_evidence",
+      "expected": "HTTP 200",
+      "actual": "200, 4007 bytes",
+      "passed": true,
+      "evidence": "raw.githubusercontent.com main/docs/checks/reminder-scan-evidence.json"
+    },
+    {
+      "name": "anonymous_raw_pytest_log",
+      "expected": "HTTP 200",
+      "actual": "200, 2281 bytes",
+      "passed": true,
+      "evidence": "raw.githubusercontent.com main/docs/checks/pytest.log"
+    },
+    {
+      "name": "anonymous_codeload_tarball",
+      "expected": "HTTP 200",
+      "actual": "200, 26977 bytes",
+      "passed": true,
+      "evidence": "codeload.github.com tar.gz refs/heads/main"
+    },
+    {
+      "name": "anonymous_repo_html",
+      "expected": "HTTP 200",
+      "actual": "200",
+      "passed": true,
+      "evidence": "github.com repo page"
+    },
+    {
+      "name": "forbidden_word_scan_clone",
+      "expected": "no localhost / 127.0.0.1 / bare IP / xxx / TODO / placeholder / 40-hex",
+      "actual": "0 matches",
+      "passed": true,
+      "evidence": "scanned all cloned files"
+    },
+    {
+      "name": "customer_name_scan_clone",
+      "expected": "no client name or project branding",
+      "actual": "0 matches",
+      "passed": true,
+      "evidence": "scanned all cloned files"
+    }
+  ],
+  "total": 9,
+  "passed": 9,
+  "failed": 0
+}
